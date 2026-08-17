@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Personal Budget Calculator - Home</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*
+{
+font-family:Poppins,sans-serif
+}
+body{
+    margin:0;
+    background:#f5f7fb;
+    color:#263238
+}
+.main{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:25px 0 50px
+}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:18px 25px;
+    border-radius:16px;
+    box-shadow:0 8px 25px #00000009
+}
+.brand{
+    font-size:24px;
+    font-weight:700;
+    color:#283593
+}
+.brand span
+{color:#00a896
+}
+.welcome{
+    color:#65717d;
+    font-size:14px
+}
+.welcome strong{
+    color:#283593
+}
+.logout{
+    border:0;
+    background:#ef5350;
+    color:white;
+    padding:9px 20px;
+    border-radius:9px;
+    font-weight:500}
+.logout:hover{
+    background:#d93d3a
+}
+.hero{
+    text-align:center;
+    padding:40px 10px 25px
+}
+.hero h1{
+    font-size:38px;
+    color:#283593;
+    font-weight:700
+}
+.hero p{
+    color:#687385
+}
+.cards{
+    margin-top:15px
+}
+.money-card{
+    border-radius:20px;
+    padding:28px;
+    color:white;
+    min-height:160px
+}
+.balance{
+    background:linear-gradient(135deg,#283593,#536dfe)
+}
+.income{
+    background:linear-gradient(135deg,#00897b,#26a69a)
+}
+.expense{
+    background:linear-gradient(135deg,#e65100,#ff8f00)
+}
+.money-card small{
+    opacity:.85
+}
+.money-card h2{
+    margin-top:15px;
+    font-size:30px
+}
+.section{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin-top:25px;
+    box-shadow:0 8px 25px #00000009
+}
+.section h2{
+    text-align:center;
+    color:#283593;
+    font-size:24px
+}
+.line{
+    height:2px;
+    background:#dfe5ee;
+    margin:15px 0 25px
+}
+.form-control{
+    padding:13px;
+    border-radius:10px;
+    margin-bottom:15px
+}
+.income-btn,.expense-btn{
+    width:100%;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    color:white;
+    font-weight:600
+}
+.income-btn{
+    background:#00897b
+}
+.expense-btn{
+    background:#ef6c00
+}
+.transaction{
+    display:flex;justify-content:space-between;
+    align-items:center;
+    background:#f7f9fc;
+    padding:15px 18px;
+    border-radius:12px;
+    margin-bottom:10px;
+    border-left:5px solid #283593}
+.transaction.income-item
+{border-left-color:#00897b
+}
+.transaction.expense-item{
+    border-left-color:#ef5350
+}
+.transaction-name{
+    font-weight:600
+}
+.transaction-type{
+    font-size:12px;
+    color:#7a8793
+}
+.transaction-amount{
+    font-weight:600
+}
+.savings{
+    background:#eef7f5;
+    border-radius:15px;
+    padding:20px;margin-top:20px
+}
+.savings-head{
+    display:flex;
+    justify-content:space-between;
+    color:#456
+}
+.progress{
+    height:10px;
+    margin-top:12px
+}
+.clear{
+    display:block;
+    margin:25px auto 0;
+    border:0;
+    background:#eceff1;
+    color:#455a64;padding:10px 20px;
+    border-radius:9px
+}
+.empty{
+    text-align:center;
+    color:#89939d;
+    padding:20px
+}
+@media(max-width:768px){.main{width:94%}
+.top{flex-direction:column;gap:15px}
+.hero h1{font-size:30px}
+.money-card{margin-bottom:15px}
+}
+</style>
+</head>
+<body>
+<div class="main">
+<div class="top">
+<div class="brand">Personal <span>Budget Calculator</span></div>
+<div class="welcome">Welcome, <strong id="displayUsername"></strong></div>
+<button class="logout" onclick="logoutUser()">Logout</button>
+</div>
+<div class="hero">
+<h1>Manage Your Budget</h1>
+<p>Track your money and make smarter financial decisions.</p>
+</div>
+<div class="row cards">
+<div class="col-md-4">
+<div class="money-card balance">
+<small>Current Balance</small>
+<h2>₹ <span id="balance">0</span></h2>
+</div>
+</div>
+<div class="col-md-4">
+<div class="money-card income">
+<small>Total Income</small>
+<h2>₹ <span id="totalIncome">0</span></h2>
+</div>
+</div>
+<div class="col-md-4">
+<div class="money-card expense">
+<small>Total Expense</small>
+<h2>₹ <span id="totalExpense">0</span></h2>
+</div>
+</div>
+</div>
+<div class="section">
+<h2>Add Income & Expense</h2>
+<div class="line"></div>
+<div class="row">
+<div class="col-md-6">
+<label class="mb-2">Income</label>
+<input type="text" id="incomeType" class="form-control" placeholder="Income name">
+<input type="number" id="incomeAmount" class="form-control" placeholder="Amount">
+<button class="income-btn" onclick="addIncome()">Add Income</button>
+</div>
+<div class="col-md-6 mt-4 mt-md-0">
+<label class="mb-2">Expense</label>
+<input type="text" id="expenseType" class="form-control" placeholder="Expense name">
+<input type="number" id="expenseAmount" class="form-control" placeholder="Amount">
+<button class="expense-btn" onclick="addExpense()">Add Expense</button>
+</div>
+</div>
+</div>
+<div class="section">
+<h2>Budget Overview</h2>
+<div class="line"></div>
+<div class="savings">
+<div class="savings-head">
+<span>Remaining Budget</span>
+<strong>₹ <span id="remaining">0</span></strong>
+</div>
+<div class="progress">
+<div id="budgetProgress" class="progress-bar bg-success" style="width:0%"></div>
+</div>
+</div>
+</div>
+<div class="section">
+<h2>Transaction Details</h2>
+<div class="line"></div>
+<div id="transactionList"></div>
+<button class="clear" onclick="clearAll()">Clear Transactions</button>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

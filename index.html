@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Personal Budget Calculator - Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    font-family:Poppins,sans-serif
+}
+body{
+    margin:0;
+    background:#f5f7fb;min-height:100vh
+}
+.page{
+    min-height:100vh;
+    padding:45px 8%
+}
+.logo{
+    text-align:center;
+    color:#283593;
+    font-size:38px;
+    font-weight:700
+}
+.logo span{
+    color:#00a896
+}
+.subtitle{
+    text-align:center;
+    color:#687385;
+    margin-bottom:45px
+}
+.login-layout{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px
+}
+.visual{
+    width:48%;
+    height:430px;
+    background:linear-gradient(145deg,#283593,#536dfe);
+    border-radius:30px;display:flex;
+    align-items:center;justify-content:center;
+    color:white;overflow:hidden;position:relative
+}
+.visual:before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:#ffffff18;
+    top:-100px;left:-80px
+}
+.visual:after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:#ffffff12;
+    bottom:-90px;
+    right:-50px
+}
+.visual-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:35px
+}
+.visual-icon{
+    width:130px;
+    height:130px;
+    border-radius:35px;
+    background:#ffffff22;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:65px
+}
+.visual h2{
+    margin-top:25px;
+    font-size:28px
+}
+.visual p{
+    opacity:.85;
+    line-height:1.8
+}
+.form-box{
+    width:42%;
+    background:white;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 15px 40px #0000000d
+}
+.form-box h2{
+    text-align:center;
+    color:#283593;
+    font-weight:600
+}
+.form-line{
+    height:3px;
+    background:#00a896;
+    margin:18px 0 30px
+}
+.form-control{
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:20px
+}
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:12px;
+    background:#283593;
+    color:white;
+    font-weight:600
+}
+.login-btn:hover{
+    background:#1d2a7a
+}
+.link{
+    text-align:center;
+    margin-top:22px;
+    color:#687385
+}
+.link a{
+    color:#00a896;
+    font-weight:600;
+    text-decoration:none
+}
+#message{
+    text-align:center;
+    margin-top:15px
+}
+@media(max-width:768px){
+    .page{padding:30px 18px}
+    .login-layout{flex-direction:column;gap:25px}
+    .visual,.form-box{width:100%}
+    .visual{height:350px}
+    }
+</style>
+</head>
+<body>
+<div class="page">
+<h1 class="logo">Personal <span>Budget Calculator</span></h1>
+<p class="subtitle">Simple planning for smarter spending</p>
+<div class="login-layout">
+<div class="visual">
+<div class="visual-content">
+<div class="visual-icon">💰</div>
+<h2>Take Control of Your Budget</h2>
+<p>Track your income, manage your expenses and understand your financial balance easily.</p>
+</div>
+</div>
+<div class="form-box">
+<h2>Login</h2>
+<div class="form-line"></div>
+<form onsubmit="loginUser(event)">
+<input type="text" id="loginUsername" class="form-control" placeholder="Username" required>
+<input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+<button type="submit" class="login-btn">Login</button>
+</form>
+<div id="message"></div>
+<div class="link">Don't have an account? <a href="register.html">Register</a></div>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
